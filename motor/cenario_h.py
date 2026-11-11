@@ -108,7 +108,7 @@ def avaliar_h(soc: SociedadeH | None = None, r: float = 0.06,
 
     choque = H / max(soc.parcelas, 1)
     cunha = custos.cunha_iliquidez(choque, 6, r_bruto, spread_ponte,
-                                   desagio_venda, plusvalia=plusvalia)
+                                   desagio_venda, plusvalia=plusvalia, r_oportunidade=r)
     desc = lambda v, t: v / (1 + r) ** (t + 0.5)
 
     apolices = []

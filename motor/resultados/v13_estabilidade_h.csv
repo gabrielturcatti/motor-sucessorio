@@ -1,0 +1,9 @@
+variante,produto,estrategia,cte95_media,cte95_min,cte95_max,amplitude_pct,configuracoes_de_fronteira
+base,WL10,baseline_haveres,4865709.7,4854019.65,4880360.78,0.541,1
+base,WL10,seguro_buysell,5407561.8,5407561.8,5407561.8,0.0,1
+base,WL20,baseline_haveres,4865709.7,4854019.65,4880360.78,0.541,1
+base,WL20,seguro_buysell,6613901.24,6613901.24,6613901.24,0.0,1
+base,TP10,baseline_haveres,4865709.7,4854019.65,4880360.78,0.541,1
+base,TP10,seguro_buysell,4608776.69,4599874.91,4624897.27,0.543,1
+sem_parcelamento_sem_credito,TP10,baseline_haveres,7145667.83,7128500.09,7167184.06,0.541,1
+sem_parcelamento_sem_credito,TP10,seguro_buysell,6416010.42,6402990.81,6439703.43,0.572,1

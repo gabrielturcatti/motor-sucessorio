@@ -146,7 +146,7 @@ rh1 = ch.avaliar_h(soc1, n_sim=20_000)
 # com 1 sócio, E deve bater com o cálculo direto sobre a distribuição individual
 H = soc1.haveres
 rl_ = custos.taxa_real_liquida(0.06)
-cunha1 = custos.cunha_iliquidez(H/4, 6, 0.06, 0.06, 0.25)["cunha"]
+cunha1 = custos.cunha_iliquidez(H/4, 6, 0.06, 0.06, 0.25, r_oportunidade=rl_)["cunha"]
 esp = sum(pp*(H+cunha1)/(1+rl_)**(t+0.5) for pp,t in
           [(atuarial.prob_morte_no_ano(50,"M",t), t) for t in range(71)])
 check(quase(rh1["baseline_haveres"]["E"], esp, 1e-6),

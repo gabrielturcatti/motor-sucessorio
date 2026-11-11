@@ -23,7 +23,7 @@ rodar o motor com outra tabela de precificação.
 | Pasta | Conteúdo |
 |---|---|
 | `motor/*.py` | módulos do motor, rotinas de execução (`rodar_v*.py`), suíte de verificação e gerador de tabelas e figuras |
-| `motor/parametros/` | tábuas de mortalidade (BR-EMS mt 2026 e 2021, IBGE 2024) e levantamento dos parâmetros tributários e de custos |
+| `motor/parametros/` | tábuas de mortalidade (BR-EMSmt versões 2026 e 2021, divulgadas pela SUSEP, e Tábuas Completas de Mortalidade do IBGE de 2024) e levantamento dos parâmetros tributários e de custos |
 | `motor/resultados/` | saídas do motor em CSV, usadas pelas tabelas da dissertação |
 | `motor/tabelas/` | Tabelas 1 a 15 da dissertação em CSV, geradas por `gerar_tabelas.py` (1 a 13) e `gerar_tabelas_v12.py` (14 e 15) |
 | `motor/figuras/` | Figuras 1 a 3, geradas por `figuras_v24.py` |
@@ -49,6 +49,7 @@ python3 rodar_v7_h.py         # grid de idade × produto (e cenário H na versã
 python3 rodar_v10_h.py        # cenário H (versão usada na dissertação)
 python3 rodar_v10.py          # holding × doação, sem crédito-ponte, sensibilidades complementares
 python3 rodar_v12_matriz.py   # matriz de preços de equilíbrio e prêmio puro
+python3 estabilidade_h.py     # estabilidade da cauda do cenário H em relação à semente da simulação
 python3 gerar_tabelas.py
 ```
 
@@ -59,6 +60,25 @@ Nota: o eixo `plusvalia_sem_credito` de `v9_sensibilidade.csv` usa crédito-pont
 de 100% a.a., que ainda era tomado pela família em inventários extrajudiciais de 6 meses; a
 variante sem crédito da dissertação (Tabela 9) usa `v10_sem_credito.csv`, em que o crédito é
 de fato inexistente.
+
+## Versão dos resultados
+
+Os resultados correspondem à versão 27 da dissertação (10 de novembro de 2026), com duas
+correções em relação à publicação anterior:
+
+- **Crédito-ponte.** O empréstimo é tomado à taxa bruta de mercado acrescida do spread, e o
+  dinheiro da família rende a taxa líquida de imposto de renda, que é a taxa de desconto do
+  modelo. A versão anterior usava a taxa bruta nos dois termos e subestimava a fricção de
+  liquidez (de 2,8% para 3,5% do custo do inventário extrajudicial e de 10,1% para 12,9% do
+  judicial). Nenhuma fronteira do caso base se altera.
+- **Tábua feminina.** A coluna feminina de `tabua_brems_mt_2026.csv` trazia o limite inferior
+  do intervalo de confiança em vez da taxa de mortalidade. Afeta apenas o cenário H, que tem
+  uma sócia, em menos de 1%.
+
+As tábuas BR-EMS vêm da planilha divulgada pela SUSEP
+(https://www.gov.br/susep/pt-br/assuntos/informacoes-ao-mercado/informacoes-tecnicas-e-planos-padroes/tabuas-biometricas-br-ems);
+a do IBGE, das Tábuas Completas de Mortalidade para o Brasil – 2024
+(https://biblioteca.ibge.gov.br/visualizacao/periodicos/3097/tcmb_2024.pdf).
 
 ## Dados de mercado (seção 4)
 

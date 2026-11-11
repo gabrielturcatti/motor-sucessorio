@@ -211,7 +211,8 @@ PLUSVALIA_LATENTE = 0.0     # fração do valor do ativo que é ganho acumulado.
 def cunha_iliquidez(custo_exigivel: float, prazo_meses: float, r_real: float,
                     spread_ponte: float = 0.06, desagio_venda: float = 0.25,
                     plusvalia: float = PLUSVALIA_LATENTE,
-                    aliquota_gk: float = ALIQUOTA_GK) -> dict:
+                    aliquota_gk: float = ALIQUOTA_GK,
+                    r_oportunidade: float | None = None) -> dict:
     """Custo de FINANCIAR o custo sucessório com ativos bloqueados.
 
     (a) crédito-ponte: juros (r+spread) sobre o exigível pelo prazo do inventário;
@@ -236,7 +237,14 @@ def cunha_iliquidez(custo_exigivel: float, prazo_meses: float, r_real: float,
     # em ~2,1x nas premissas do caso base — viés PRÓ-seguro, pois a cunha é a
     # única fricção que o capital segurado neutraliza e que os instrumentos
     # concorrentes suportam.
-    ponte = custo_exigivel * (((1 + r_real + spread_ponte) / (1 + r_real)) ** t - 1)
+    # CORREÇÃO (10/nov/2026): o empréstimo é tomado à taxa BRUTA de mercado
+    # (r_real + spread), mas o dinheiro da família rende a taxa LÍQUIDA de IR,
+    # que é também a taxa de desconto do modelo. O custo de oportunidade no
+    # denominador é, portanto, r_oportunidade (líquida), e não a taxa bruta.
+    # A versão anterior usava a bruta nos dois termos e subestimava a fricção
+    # de liquidez em cerca de 20% — viés CONTRA o seguro.
+    r_op = r_real if r_oportunidade is None else r_oportunidade
+    ponte = custo_exigivel * (((1 + r_real + spread_ponte) / (1 + r_op)) ** t - 1)
     denom = 1 - desagio_venda - plusvalia * aliquota_gk
     if denom <= 0:                      # deságio + tributo inviabilizam a venda
         venda_total, venda_desagio, venda_gk = float("inf"), float("inf"), 0.0

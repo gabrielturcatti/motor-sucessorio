@@ -108,7 +108,7 @@ def estrategias(cen, r: float, regime: str, produto=("WL", 10),
     if aliquota_gk is not None:
         kw_gk["aliquota_gk"] = aliquota_gk
     cunha = custos.cunha_iliquidez(ci.total, prazo, r_bruto, spread_ponte,
-                                   desagio_venda, **kw_gk)
+                                   desagio_venda, **kw_gk, r_oportunidade=r)
     desc = lambda v, t: v / (1 + r) ** (t + 0.5)
     # v11: consumo da família durante o bloqueio, financiado como o inventário
     # (saques mensais ao longo do prazo ≈ montante único com metade do prazo).
@@ -119,7 +119,7 @@ def estrategias(cen, r: float, regime: str, produto=("WL", 10),
         if consumo_total <= 0 or frac <= 0:
             return z
         return custos.cunha_iliquidez(consumo_total * frac, prazo / 2, r_bruto,
-                                      spread_ponte, desagio_venda, **kw_gk)
+                                      spread_ponte, desagio_venda, **kw_gk, r_oportunidade=r)
     cc1 = _cc(1.0)
     E, REC, meta, COMP = {}, {}, {}, {}
     Z = {"tributaria": 0.0, "processual": 0.0, "iliquidez": 0.0, "instrumento": 0.0}
@@ -146,7 +146,7 @@ def estrategias(cen, r: float, regime: str, produto=("WL", 10),
     # crédito é sempre mais barato e o resultado é idêntico ao v10; sem crédito a
     # versão anterior devolvia custo infinito para a reserva.
     ponte = custos.cunha_iliquidez(ci.total, prazo, r_bruto, spread_ponte,
-                                   desagio_venda, **kw_gk)["cunha"] + cc1["cunha"]
+                                   desagio_venda, **kw_gk, r_oportunidade=r)["cunha"] + cc1["cunha"]
     E["baseline_reserva"] = lambda t: desc(ci.total + grossup + ponte, t)
     COMP["baseline_reserva"] = lambda t: {
         "tributaria": desc(ci.itcmd + gu_trib, t),
@@ -233,9 +233,9 @@ def estrategias(cen, r: float, regime: str, produto=("WL", 10),
                                        cen.modalidade_inventario, regime)
                if fora > 0 else None)
     cunha_fora = (custos.cunha_iliquidez(ci_fora.total, prazo, r_bruto, spread_ponte,
-                                         desagio_venda, **kw_gk)["cunha"] if ci_fora else 0)
+                                         desagio_venda, **kw_gk, r_oportunidade=r)["cunha"] if ci_fora else 0)
     cunha_fora_d = (custos.cunha_iliquidez(ci_fora.total, prazo, r_bruto, spread_ponte,
-                                           desagio_venda, **kw_gk) if ci_fora else None)
+                                           desagio_venda, **kw_gk, r_oportunidade=r) if ci_fora else None)
     cc_h = _cc(fora / cen.patrimonio)
     E["holding"] = lambda t: (h["custo_inicial"] + gk_h + desc(cc_h["cunha"], t)
                               + sum(h["manutencao_anual"] / (1 + r) ** k for k in range(t + 1))
@@ -277,7 +277,7 @@ def estrategias(cen, r: float, regime: str, produto=("WL", 10),
             cen.uf, residuo, cen.n_herdeiros, cen.modalidade_inventario, regime,
             base_itcmd=base_itcmd(cen, regime) * prop, pct_honorarios=pct_honorarios)
         cunha_res_d = custos.cunha_iliquidez(ci_res.total, prazo, r_bruto, spread_ponte,
-                                             desagio_venda, **kw_gk)
+                                             desagio_venda, **kw_gk, r_oportunidade=r)
         cunha_res = cunha_res_d["cunha"]
         cc_d = _cc(residuo / cen.patrimonio)
         E["doacao"] = lambda t: (d["total_data_zero"]

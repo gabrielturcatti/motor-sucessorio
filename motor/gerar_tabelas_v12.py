@@ -87,7 +87,7 @@ def t15():
         "imposto de renda que desconta todos os fluxos do modelo (4,5% a.a.). A margem "
         "máxima é a margem sobre o prêmio puro com a qual o custo esperado do seguro "
         "iguala o do inventário direto em inventário extrajudicial; em inventário "
-        "judicial (cenário C), ela é de 10,1%. No vitalício agravado, o prêmio puro "
+        "judicial (cenário C), ela é de 12,9%. No vitalício agravado, o prêmio puro "
         "usa a mortalidade padrão da tábua, como todo o modelo, e por isso subestima o "
         "prêmio justo de um titular agravado.")
 

@@ -411,7 +411,7 @@ def t6_cenario_h():
         linhas, [1500, 1300, 1300, 1300, 1300, 2300],
         "Fonte: elaboração própria (2026). Cinco sócios, firma de R$ 10 milhões, "
         "haveres de R$ 2 milhões por sócio. Valor esperado exato por aditividade; "
-        "cauda por simulação de Monte Carlo com semente fixa.")
+        "cauda por simulação de Monte Carlo (40 mil sorteios, semente fixa).")
 
 
 # =============================================================== T9
