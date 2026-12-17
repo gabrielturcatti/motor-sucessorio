@@ -9,7 +9,8 @@ crédito-ponte ou venda forçada, inventário com reserva prévia, seguro de vid
 familiar, doação em vida e VGBL — ponderando todos os anos possíveis de óbito por uma tábua
 de mortalidade. Reporta o custo esperado, o custo médio nos 5% piores desfechos (CTE-95), a
 decomposição do custo pelo Índice de Eficiência Sucessória e a fronteira de eficiência por
-dominância de Pareto. A formalização está no Apêndice A da dissertação.
+dominância de Pareto. A formalização está na seção 5.3 da dissertação; o algoritmo e os testes de
+verificação, no Apêndice A.
 
 ## O que está e o que não está aqui
 
@@ -27,6 +28,7 @@ rodar o motor com outra tabela de precificação.
 | `motor/resultados/` | saídas do motor em CSV, usadas pelas tabelas da dissertação |
 | `motor/tabelas/` | Tabelas 1 a 15 da dissertação em CSV, geradas por `gerar_tabelas.py` (1 a 13) e `gerar_tabelas_v12.py` (14 e 15) |
 | `motor/figuras/` | Figuras 1 a 3, geradas por `figuras_v24.py` |
+| `planilha/` | planilha de Excel que reproduz o caso base com fórmulas explícitas (Apêndice B da dissertação) |
 
 ## Reprodução
 
@@ -79,6 +81,18 @@ As tábuas BR-EMS vêm da planilha divulgada pela SUSEP
 (https://www.gov.br/susep/pt-br/assuntos/informacoes-ao-mercado/informacoes-tecnicas-e-planos-padroes/tabuas-biometricas-br-ems);
 a do IBGE, das Tábuas Completas de Mortalidade para o Brasil – 2024
 (https://biblioteca.ibge.gov.br/visualizacao/periodicos/3097/tcmb_2024.pdf).
+
+## Planilha de cálculo (Apêndice B)
+
+`planilha/Planilha_calculos_modelo.xlsx` refaz, com fórmulas explícitas, os resultados do caso
+base da Tabela 1 (cenários A a F) e o valor esperado do cenário H (Tabela 8), e a aba
+Conferência compara cada número com a saída do motor. A aba Leia-me explica a estrutura.
+
+Pelo mesmo motivo do motor, as células com insumos da tabela de precificação da seguradora
+(fundo salmão: fator de prêmio, fator de fracionamento e valor de resgate) estão vazias nesta
+versão pública. Sem elas, as colunas do seguro de vida não calculam; as demais estratégias
+calculam normalmente. Para reproduzir o seguro, preencha essas células com outra tabela de
+precificação, no esquema de `motor/parametros/DADOS_NAO_DISTRIBUIDOS.md`.
 
 ## Dados de mercado (seção 4)
 
