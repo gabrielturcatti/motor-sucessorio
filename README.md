@@ -84,7 +84,7 @@ a do IBGE, das Tábuas Completas de Mortalidade para o Brasil – 2024
 
 ## Planilha de cálculo (Apêndice B)
 
-`planilha/Planilha_calculos_modelo.xlsx` refaz, com fórmulas explícitas, os resultados do caso
+`planilha/Planilha_calculos_modelo_v30.xlsx` refaz, com fórmulas explícitas, os resultados do caso
 base da Tabela 1 (cenários A a F) e o valor esperado do cenário H (Tabela 8), e a aba
 Conferência compara cada número com a saída do motor. A aba Leia-me explica a estrutura.
 
